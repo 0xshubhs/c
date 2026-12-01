@@ -15,10 +15,11 @@ int shsh_touch(char**args);
 char *builtin_str[] = {
   "cd",
   "help",
-  "exit"
+  "exit",
   "touch"
 };
-
+// kinda how we define types in ts and in golang 
+// lgtm
 int (*builtin_func[]) (char **) = {
   &shsh_cd,
   &shsh_help,
@@ -114,27 +115,26 @@ int lsh_execute(char **args)
   return lsh_launch(args);
 }
 
-#define LSH_RL_BUFSIZE 1024
 /**
-   @brief Read a line of input from stdin.
-   @return The line from stdin.
+ @brief Read a line of input from stdin.
+ @return The line from stdin.
  */
-char *lsh_read_line(void)
-{
-  int bufsize = LSH_RL_BUFSIZE;
+#define LSH_RL_BUFSIZE 1024
+char *lsh_read_line(void){
+  int bufsize=LSH_RL_BUFSIZE;
   int position = 0;
-  char *buffer = malloc(sizeof(char) * bufsize);
+  char *buffer = malloc(sizeof(char) * LSH_RL_BUFSIZE);
   int c;
-
+  
   if (!buffer) {
     fprintf(stderr, "lsh: allocation error\n");
     exit(EXIT_FAILURE);
   }
-
+  
   while (1) {
     // Read a character
     c = getchar();
-
+    
     // If we hit EOF, replace it with a null character and return.
     if (c == EOF || c == '\n') {
       buffer[position] = '\0';
@@ -143,9 +143,9 @@ char *lsh_read_line(void)
       buffer[position] = c;
     }
     position++;
-
+    
     // If we have exceeded the buffer, reallocate.
-    if (position >= bufsize) {
+    if (position >= LSH_RL_BUFSIZE) {
       bufsize += LSH_RL_BUFSIZE;
       buffer = realloc(buffer, bufsize);
       if (!buffer) {
@@ -203,7 +203,6 @@ void lsh_loop(void)
   char **args;
   int status;
   
-
   do {
     printf("shubham's-Mac@Mine-Laptop > ");   
     line = lsh_read_line();
