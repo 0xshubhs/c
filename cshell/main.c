@@ -6,13 +6,20 @@
 
 int LSH_RL_BUFSIZE = 1024;
 
-void main(){
-
+void shshloop(void){
+  
 }
 
+
+void main(){
+    shshloop();
+}
+
+
+
 char *lsh_read_line(){
-  int bufsize = LSH_RL_BUFSIZE;
-  int position = 0;
+  int bufsize = LSH_RL_BUFSIZE, position=0;
+  
   char *buffer = malloc(sizeof(char) * bufsize);
 
    int c;

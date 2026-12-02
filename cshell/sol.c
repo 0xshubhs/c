@@ -32,7 +32,7 @@ int lsh_num_builtins() {
 }
 
 int shsh_touch(char **args){
-  
+  printf("printing args",args);
   return 0;
 }
 
@@ -92,7 +92,6 @@ int lsh_launch(char **args)
       wpid = waitpid(pid, &status, WUNTRACED);
     } while (!WIFEXITED(status) && !WIFSIGNALED(status));
   }
-
   return 1;
 }
 
@@ -101,10 +100,10 @@ int lsh_execute(char **args)
 {
   int i;
 
-  if (args[0] == NULL) {
-    // An empty command was entered.
-    return 1;
-  }
+  // if (args[0] == NULL) {
+  //   // An empty command was entered.
+  //   return 1;
+  // }
 
   for (i = 0; i < lsh_num_builtins(); i++) {
     if (strcmp(args[0], builtin_str[i]) == 0) {
@@ -202,16 +201,26 @@ void lsh_loop(void)
   char *line;
   char **args;
   int status;
-  
-  do {
-    printf("shubham's-Mac@Mine-Laptop > ");   
+
+  while(status){
+  printf("shubham's-Mac@Mine-Laptop > ");   
     line = lsh_read_line();
     args = lsh_split_line(line);
     status = lsh_execute(args);
 
     free(line);
     free(args);
-  } while (status);
+  }
+
+  // do {
+  //   printf("shubham's-Mac@Mine-Laptop > ");   
+  //   line = lsh_read_line();
+  //   args = lsh_split_line(line);
+  //   status = lsh_execute(args);
+
+  //   free(line);
+  //   free(args);
+  // } while (status);
 }
 
 /**
