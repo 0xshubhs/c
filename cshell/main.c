@@ -4,21 +4,35 @@
 #include <stdlib.h>
 #include <string.h> 
 
-int LSH_RL_BUFSIZE = 1024;
 
 void shshloop(void){
+  int status;
+  char *args;
   
+  while(!status){
+    printf("Shuhbam's Machine@ Local > \t");
+    shsh_read_line();
+    shsh_parseline(
+      *args
+    );
+    shsh_executeitmkc();
+  }
+}
+
+char *shsh_parseline(char **args){
+    
 }
 
 
-void main(){
-    shshloop();
+void main(void){
+  shshloop();
 }
 
 
 
-char *lsh_read_line(){
-  int bufsize = LSH_RL_BUFSIZE, position=0;
+#define LSH_RL_BUFSIZE  1024;
+char *shsh_read_line(){
+  int bufsize =LSH_RL_BUFSIZE , position=0;
   
   char *buffer = malloc(sizeof(char) * bufsize);
 
