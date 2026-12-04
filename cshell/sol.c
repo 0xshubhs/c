@@ -193,34 +193,22 @@ char **lsh_split_line(char *line)
   return tokens;
 }
 
-/**
-   @brief Loop getting input and executing it.
- */
+
 void lsh_loop(void)
 {
   char *line;
   char **args;
   int status;
 
-  while(status){
-  printf("shubham's-Mac@Mine-Laptop > ");   
+  do {
+    printf("shubham's-Mac@Mine-Laptop > ");   
     line = lsh_read_line();
     args = lsh_split_line(line);
     status = lsh_execute(args);
 
     free(line);
     free(args);
-  }
-
-  // do {
-  //   printf("shubham's-Mac@Mine-Laptop > ");   
-  //   line = lsh_read_line();
-  //   args = lsh_split_line(line);
-  //   status = lsh_execute(args);
-
-  //   free(line);
-  //   free(args);
-  // } while (status);
+  } while (status);
 }
 
 /**
