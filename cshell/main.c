@@ -14,22 +14,23 @@ char *shsh_read_line(){
 
 #define LSH_TOK_BUFSIZE 64
 #define LSH_TOK_DELIM " \t\r\n\a"
-char *shsh_parseline(char **args)
+char *shsh_parseline(char args)
 {
   return 0;
 }
 
 void shshloop(void)
 {
-  char *line;
+  char line;
   int status;
   char *args;
+  printf("Shubham's Machine@Mininggggsgsg >");
 
   do
   {
-   printf("Shubham's Machine@Mininggggsgsg >");
-   line=shsh_read_line();
-  //  args = shsh_parseline(line);
+   printf("> ");
+   line=*shsh_read_line();
+   args = shsh_parseline(line);
   //  status=shsh_executethisshit(args);
   } while (!status);
   
