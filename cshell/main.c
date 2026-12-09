@@ -3,13 +3,16 @@
 #include <stdlib.h>
 #include <stdio.h>
 #include <string.h>
-// will add these afterwards 
 
+char *builtin_fns[] = {
+    "cd",
+    "help",
+    "exit",
+};
 
 #define SHSH_RL_BUFSIZE 1024          // no ';' at the end of a #define
-
-char *shsh_read_line(void) {          // (void) = takes no arguments
-  int bufsize = SHSH_RL_BUFSIZE;      // a number: how many bytes we have
+char *shsh_read_line(void) {          // (void) = takes no arguments even if we dont put void here it would still be void 
+int bufsize = SHSH_RL_BUFSIZE;      // a number: how many bytes we have
   int position = 0;                   // the next free slot in the buffer
 
   // WAS: *buffer = malloc(bufsize);
@@ -68,7 +71,11 @@ char *shsh_read_line(void) {          // (void) = takes no arguments
 #define LSH_TOK_BUFSIZE 64
 #define LSH_TOK_DELIM " \t\r\n\a"
 char *shsh_parseline(char **args)
-{
+{ // check if the upcoming commands are in builtin_fns,
+  if(args ){
+
+  }
+
   return 0;
 }
 
